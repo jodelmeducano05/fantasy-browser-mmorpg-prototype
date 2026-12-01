@@ -1,0 +1,16 @@
+
+{
+  "name": "fantasy-browser-mmorpg",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fantasy Realm Browser MMORPG Game",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.1"
+  }
+}
