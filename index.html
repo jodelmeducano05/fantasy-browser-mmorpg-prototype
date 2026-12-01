@@ -1,53 +1,141 @@
-<!doctype html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Fantasy Realm — Browser MMORPG</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#102018">
+<title>Fantasy Realm</title>
 <style>
-:root{--gold:#f4c96b;--ink:#17221c;--panel:#18251feF;--line:#6f805e}*{box-sizing:border-box}body{margin:0;background:#101913;color:#f5f0d9;font-family:system-ui,Segoe UI,sans-serif;overflow:hidden}button,input{font:inherit}button{cursor:pointer;border:1px solid #a58b50;background:#344b37;color:#fff4cf;border-radius:9px;padding:9px 13px}button:hover{filter:brightness(1.2)}#game{display:block;width:100vw;height:100vh;touch-action:none;background:#28452e}.hud{position:fixed;inset:12px 12px auto;display:flex;justify-content:space-between;gap:10px;pointer-events:none}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 5px 22px #0007;pointer-events:auto}.brand{font-weight:900;letter-spacing:1px;color:var(--gold)}.small{font-size:12px;color:#c9d3bd}.right{display:flex;gap:8px;align-items:flex-start}.status{font-size:12px;color:#b8d99b}.bottom{position:fixed;left:12px;bottom:12px;width:min(330px,calc(100vw - 24px));display:grid;gap:8px}.feed{height:120px;overflow:auto;font-size:12px;line-height:1.5;color:#e9e4cc}.chatrow{display:flex;gap:6px}.chatrow input{min-width:0;flex:1;background:#101b14;color:white;border:1px solid #607456;border-radius:8px;padding:8px}.side{position:fixed;right:12px;bottom:12px;width:190px}.side h3{margin:0 0 7px;color:var(--gold);font-size:14px}.playerlist{font-size:12px;max-height:110px;overflow:auto}.overlay{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#08110bd9,#08110bf2);padding:18px}.modal{width:min(430px,100%);background:#1b2b20;border:1px solid #9a8149;border-radius:18px;padding:24px;box-shadow:0 20px 70px #000a}.modal h1{margin:0;color:var(--gold);font-family:Georgia,serif;font-size:34px}.modal p{color:#cbd3c2}.modal input{width:100%;padding:11px;margin:8px 0 12px;background:#0e1912;border:1px solid #617452;border-radius:8px;color:white}.heroes{display:flex;gap:8px;margin:10px 0 18px}.hero{flex:1;text-align:center;padding:10px 4px;border:1px solid #617452;border-radius:10px;background:#223629}.hero.selected{outline:2px solid var(--gold);background:#3a4c2d}.hero b{display:block;font-size:27px}.primary{width:100%;background:#8a642b;border-color:#e1bd65;font-weight:800}.hint{font-size:12px;color:#aebca5}.mobile{position:fixed;right:14px;bottom:20px;display:none;grid-template-columns:repeat(3,48px);gap:4px}.mobile button{height:44px;padding:0;background:#1a2a20dd}@media(max-width:700px){.side{display:none}.hud{inset:8px 8px auto}.bottom{left:8px;bottom:8px;width:calc(100vw - 16px)}.feed{height:75px}.mobile{display:grid}.right .panel{padding:8px}.brand{font-size:13px}}
+:root{--bg:#0b1711;--panel:#192d21;--panel2:#233b2b;--gold:#e9c36e;--line:#7f7047;--text:#f5f0df;--muted:#bdc8b9;--red:#d85c56;--blue:#579bc7;--green:#63a76d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#294431,#0b1711 70%);color:var(--text);font-family:system-ui,Arial,sans-serif}button,input{font:inherit}button{border:1px solid #9a8958;background:linear-gradient(#87632d,#62451f);color:#fff7df;border-radius:11px;padding:11px 14px;font-weight:700;cursor:pointer;touch-action:manipulation}button:active{transform:translateY(1px);filter:brightness(1.15)}button:disabled{opacity:.45;cursor:not-allowed}.hidden{display:none!important}
+header{padding:12px;text-align:center;border-bottom:1px solid #675c3d;background:#0c1911}header h1{margin:0;color:var(--gold);font-family:Georgia,serif;font-size:clamp(25px,6vw,38px)}header small{color:var(--muted)}
+main{max-width:1050px;margin:auto;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 7px 20px #0004}.panel h2,.panel h3{margin:0 0 10px;color:var(--gold)}.wide{grid-column:1/-1}
+#startScreen{max-width:620px;margin:28px auto;padding:22px}.heroTitle{font-family:Georgia,serif;color:var(--gold);font-size:clamp(34px,8vw,58px);margin:8px 0}.intro{color:var(--muted);line-height:1.5}.field{width:100%;padding:13px;border-radius:10px;background:#0c1b12;color:white;border:1px solid #7c865f;margin:8px 0 16px}.classes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 18px}.classBtn{background:#1c3526;border:1px solid #667957;padding:13px 4px;min-height:100px}.classBtn.selected{outline:3px solid var(--gold);background:#40502e}.classBtn span{display:block;font-size:28px}.classBtn small{display:block;font-size:14px;margin-top:5px}.enter{width:100%;font-size:17px;padding:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#0d1e14;padding:9px;border-radius:9px;font-size:13px}.bar{height:9px;background:#493536;border-radius:9px;overflow:hidden;margin-top:5px}.fill{height:100%;width:100%}.hp{background:var(--red)}.mp{background:var(--blue)}.xp{background:var(--gold)}
+#map{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;max-width:500px;margin:10px auto}.tile{padding:0;aspect-ratio:1;min-width:0;border:1px solid #668052;border-radius:5px;background:#315b38;display:grid;place-items:center;font-size:clamp(17px,5vw,28px);box-shadow:none}.tile.tree{background:#1d432d}.tile.water{background:#24536b}.tile.rock{background:#505a4b}.tile.player{background:#71562c;outline:2px solid var(--gold)}.tile.monster{background:#67383a}.tile.npc{background:#4c4775}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:230px;margin:12px auto}.controls button{font-size:22px;padding:12px 4px;background:linear-gradient(#355b40,#203b2b);border-color:#81956b}
+.actionGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actionGrid button{font-size:14px}.secondary{background:linear-gradient(#3e6881,#28475b);border-color:#78a6bc}.danger{background:linear-gradient(#8a4541,#5b2d2c)}.good{background:linear-gradient(#36754b,#245135)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button{padding:8px 10px;font-size:13px;background:#294333;border-color:#627c5b}.tabs button.active{outline:2px solid var(--gold);color:var(--gold)}.content{background:#0d1e14;border-radius:10px;padding:11px;min-height:125px;font-size:14px;line-height:1.45}.itemrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #344a38}.itemrow:last-child{border:0}.itemrow button{padding:7px 9px;font-size:12px}.notice{text-align:center;color:var(--gold);min-height:24px;font-weight:700;margin:8px 0}.log{height:110px;overflow:auto;font-size:13px;color:#d4ddcf;line-height:1.5}.muted{color:var(--muted);font-size:12px}
+.modalBg{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:9}.modal{background:#1b3223;border:1px solid var(--gold);border-radius:15px;padding:20px;max-width:420px;width:100%;text-align:center}.modal h2{color:var(--gold)}
+@media(max-width:720px){main{grid-template-columns:1fr}.wide{grid-column:auto}#startScreen{margin:18px 12px}.tile{font-size:clamp(17px,6vw,28px)}}
 </style>
 </head>
 <body>
-<canvas id="game"></canvas>
-<div class="hud"><div class="panel"><div class="brand">✦ FANTASY REALM</div><div class="small">The Greenwood Frontier</div></div><div class="right"><div class="panel"><div class="status" id="connection">Connecting…</div><div class="small" id="coords">X: — · Y: —</div></div><button id="voiceBtn" title="Voice chat with nearby players">🎙 Voice: Off</button></div></div>
-<div class="bottom"><div class="panel feed" id="feed"><div>Welcome to the Greenwood Frontier.</div><div>Explore, meet other adventurers, and say hello!</div></div><div class="panel chatrow"><input id="chatInput" maxlength="140" placeholder="Say something… (Enter)"><button id="sendBtn">Send</button></div></div>
-<div class="panel side"><h3>✧ Adventurers nearby</h3><div class="playerlist" id="playerList">Waiting for players…</div><div class="hint" style="margin-top:8px">WASD / arrow keys to move<br>Walk close to players to voice chat</div></div>
-<div class="mobile" aria-label="Movement controls"><div></div><button data-dir="up">▲</button><div></div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
-<div class="overlay" id="welcome"><div class="modal"><h1>Fantasy Realm</h1><p>A tiny online world awaits. Choose your adventurer and enter the frontier.</p><label class="hint">Adventurer name</label><input id="name" maxlength="18" value="Wanderer" placeholder="Your name"><div class="hint">Choose your class</div><div class="heroes"><button class="hero selected" data-hero="knight"><b>🛡️</b>Knight</button><button class="hero" data-hero="mage"><b>🪄</b>Mage</button><button class="hero" data-hero="ranger"><b>🏹</b>Ranger</button></div><button class="primary" id="enter">ENTER THE REALM</button><p class="hint">Tip: use WASD or arrow keys. On phones, use the on-screen D-pad.</p></div></div>
-<script src="/socket.io/socket.io.js"></script>
+<header><h1>⚔ FANTASY REALM</h1><small>Explore the frontier • Fight monsters • Become a legend</small></header>
+
+<section id="startScreen" class="panel">
+  <h2 class="heroTitle">Fantasy Realm</h2>
+  <p class="intro">A tiny fantasy adventure awaits. Choose your hero and enter the Greenwood Frontier.</p>
+  <label for="heroName">Adventurer name</label>
+  <input id="heroName" class="field" maxlength="16" value="Wanderer" placeholder="Enter your name">
+  <label for="characterPhoto">Choose your character picture from Gallery</label>
+  <input id="characterPhoto" class="field" type="file" accept="image/*">
+  <div id="photoPreviewWrap" class="hidden" style="text-align:center;margin:-5px 0 14px">
+    <img id="photoPreview" alt="Your character preview" style="width:104px;height:104px;object-fit:cover;border-radius:16px;border:3px solid var(--gold)">
+    <div class="muted">This picture will represent your hero in the game.</div>
+  </div>
+  <b>Choose your class</b>
+  <div class="classes">
+    <button class="classBtn selected" data-class="Knight"><span>🛡️</span>Knight<small>Strong defense</small></button>
+    <button class="classBtn" data-class="Mage"><span>🪄</span>Mage<small>Powerful magic</small></button>
+    <button class="classBtn" data-class="Ranger"><span>🏹</span>Ranger<small>Quick attacks</small></button>
+  </div>
+  <button id="enterBtn" class="enter">ENTER THE REALM</button>
+  <p class="intro">Tip: use WASD or arrow keys. On phones, use the on-screen D-pad and action buttons.</p>
+</section>
+
+<main id="gameScreen" class="hidden">
+  <section class="panel">
+    <h2><img id="heroAvatar" alt="" class="hidden" style="width:38px;height:38px;object-fit:cover;border-radius:50%;vertical-align:middle;border:2px solid var(--gold)"> <span id="heroEmoji">🧙</span> <span id="heroLabel">Wanderer</span> <small id="classLabel" class="muted">Knight</small></h2>
+    <div class="stats">
+      <div class="stat">❤️ HP <b id="hpText"></b><div class="bar"><div id="hpBar" class="fill hp"></div></div></div>
+      <div class="stat">🔵 Mana <b id="mpText"></b><div class="bar"><div id="mpBar" class="fill mp"></div></div></div>
+      <div class="stat">⭐ Level <b id="levelText"></b><br>EXP <b id="expText"></b><div class="bar"><div id="xpBar" class="fill xp"></div></div></div>
+      <div class="stat">🪙 Gold <b id="goldText"></b><br>🧪 Potions <b id="potionText"></b></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>🌲 Greenwood Frontier</h2>
+    <div id="map" aria-label="Game map"></div>
+    <p class="muted" style="text-align:center">🧙 You · 👾 Monster · 🧝 Elder Mira · 🌲 Trees</p>
+    <div class="controls">
+      <span></span><button data-move="0,-1">⬆️</button><span></span>
+      <button data-move="-1,0">⬅️</button><button data-move="0,1">⬇️</button><button data-move="1,0">➡️</button>
+    </div>
+    <div id="notice" class="notice">Welcome to the realm!</div>
+    <div class="actionGrid">
+      <button id="attackBtn">⚔️ Attack</button>
+      <button id="skillBtn" class="secondary">✨ Class Skill</button>
+      <button id="potionBtn" class="good">🧪 Use Potion</button>
+      <button id="restBtn" class="secondary">🌙 Rest</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>🎒 Adventurer Menu</h2>
+    <div class="tabs">
+      <button data-tab="quest" class="active">📜 Quest</button>
+      <button data-tab="bag">🎒 Bag</button>
+      <button data-tab="shop">🏪 Shop</button>
+      <button data-tab="help">❔ Help</button>
+    </div>
+    <div id="tabContent" class="content"></div>
+  </section>
+
+  <section class="panel">
+    <h2>📖 Adventure Log</h2>
+    <div id="log" class="log" aria-live="polite"></div>
+    <div class="actionGrid" style="margin-top:10px">
+      <button id="saveBtn" class="good">💾 Save Game</button>
+      <button id="loadBtn" class="secondary">📂 Load Game</button>
+      <button id="newBtn" class="danger" style="grid-column:1/-1">↻ New Adventure</button>
+    </div>
+    <p class="muted">Save data stays in this browser on this device.</p>
+  </section>
+</main>
+
+<div id="modalBg" class="modalBg"><div class="modal"><h2 id="modalTitle">Fantasy Realm</h2><p id="modalMessage"></p><button id="modalConfirm">Continue</button><button id="modalCancel" class="secondary">Cancel</button></div></div>
+
 <script>
 (()=>{
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2);function resize(){W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
-const socket=io();let self=null,players=new Map(),keys={},selected='knight',voice=false,peers=new Map(),lastMove=0,cam={x:0,y:0};const world={w:1600,h:1200};
-const trees=[];for(let i=0;i<100;i++){let x=(i*197+83)%world.w,y=(i*313+71)%world.h;if(Math.hypot(x-800,y-600)>125)trees.push({x,y,s:0.75+(i%5)*.12})}
-const rocks=[];for(let i=0;i<35;i++)rocks.push({x:(i*271+150)%world.w,y:(i*181+130)%world.h});
-function say(t){let el=document.getElementById('feed'),d=document.createElement('div');d.textContent=t;el.appendChild(d);el.scrollTop=el.scrollHeight;while(el.children.length>35)el.removeChild(el.firstChild)}
-function drawTree(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#523c27';ctx.fillRect(-5,8,10,24);ctx.fillStyle='#17472d';ctx.beginPath();ctx.arc(0,0,21,0,Math.PI*2);ctx.fill();ctx.fillStyle='#28633a';ctx.beginPath();ctx.arc(-9,-7,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#397747';ctx.beginPath();ctx.arc(9,-9,11,0,Math.PI*2);ctx.fill();ctx.restore()}
-function drawPlayer(p,isMe){let x=p.x-cam.x,y=p.y-cam.y;ctx.save();ctx.translate(x,y);ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(0,12,12,5,0,0,Math.PI*2);ctx.fill();let col=p.hero==='mage'?'#8063cf':p.hero==='ranger'?'#6a9a47':'#b8bfc7';ctx.fillStyle=col;ctx.beginPath();ctx.arc(0,0,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f0c99c';ctx.beginPath();ctx.arc(0,-9,7,0,Math.PI*2);ctx.fill();ctx.fillStyle=p.hero==='mage'?'#473274':p.hero==='ranger'?'#334c2b':'#65717c';ctx.fillRect(-8,-17,16,5);ctx.fillStyle='#fff';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText(p.name+(isMe?' (You)':''),0,-25);if(voice&& !isMe && Math.hypot(p.x-self.x,p.y-self.y)<180){ctx.fillStyle='#9fe28b';ctx.font='14px sans-serif';ctx.fillText('♫',15,-18)}ctx.restore()}
-function render(){ctx.clearRect(0,0,W,H);if(!self){requestAnimationFrame(render);return}cam.x=Math.max(0,Math.min(world.w-W,self.x-W/2));cam.y=Math.max(0,Math.min(world.h-H,self.y-H/2));ctx.save();ctx.translate(-cam.x,-cam.y);ctx.fillStyle='#477348';ctx.fillRect(0,0,world.w,world.h);
-// grass texture
-for(let y=0;y<world.h;y+=48)for(let x=0;x<world.w;x+=48){ctx.fillStyle=((x/48+y/48)%2?'#4b7848':'#4e7c4a');ctx.fillRect(x,y,48,48);ctx.fillStyle='#6d9250';ctx.fillRect(x+8+(x*y%17),y+10,2,3)}
-// winding path
-ctx.strokeStyle='#b99b68';ctx.lineWidth=76;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-30,760);ctx.bezierCurveTo(320,690,390,920,700,790);ctx.bezierCurveTo(980,680,1050,460,1640,500);ctx.stroke();ctx.strokeStyle='#d2b783';ctx.lineWidth=2;ctx.setLineDash([12,14]);ctx.stroke();ctx.setLineDash([]);
-// pond
-ctx.fillStyle='#397e91';ctx.beginPath();ctx.ellipse(1190,920,150,85,-.3,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#75b4b1';ctx.lineWidth=5;ctx.stroke();
-// village
-ctx.fillStyle='#6a5134';ctx.fillRect(710,500,180,130);ctx.fillStyle='#a34d36';ctx.beginPath();ctx.moveTo(690,510);ctx.lineTo(800,420);ctx.lineTo(910,510);ctx.closePath();ctx.fill();ctx.fillStyle='#e5c98c';ctx.fillRect(770,550,45,80);ctx.fillRect(730,530,28,28);ctx.fillRect(850,530,28,28);ctx.fillStyle='#46301f';ctx.fillRect(787,580,12,50);
-ctx.fillStyle='#f5d58a';ctx.font='bold 19px Georgia';ctx.textAlign='center';ctx.fillText('GREENWOOD VILLAGE',800,395);
-rocks.forEach(r=>{ctx.fillStyle='#727e6b';ctx.beginPath();ctx.ellipse(r.x,r.y,8,5,.3,0,Math.PI*2);ctx.fill()});trees.forEach(t=>drawTree(t.x,t.y,t.s));for(const p of players.values())drawPlayer(p,false);drawPlayer(self,true);ctx.restore();document.getElementById('coords').textContent=`X: ${Math.round(self.x)} · Y: ${Math.round(self.y)}`;requestAnimationFrame(render)}requestAnimationFrame(render);
-function enter(){if(!socket.connected){say('Still connecting to the game server…');return}self={id:socket.id,name:document.getElementById('name').value.trim()||'Wanderer',hero:selected,x:800,y:600};socket.emit('join',{name:self.name,hero:self.hero});document.getElementById('welcome').style.display='none'}
-document.querySelectorAll('.hero').forEach(b=>b.onclick=()=>{document.querySelectorAll('.hero').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selected=b.dataset.hero});document.getElementById('enter').onclick=enter;
-socket.on('connect',()=>{document.getElementById('connection').textContent='● Connected to realm';if(self)socket.emit('join',{name:self.name,hero:self.hero})});socket.on('disconnect',()=>document.getElementById('connection').textContent='○ Reconnecting…');
-socket.on('world',data=>{self={...data.self};players.clear();data.players.forEach(p=>players.set(p.id,p));updateList()});socket.on('playerJoined',p=>{players.set(p.id,p);updateList();say(`${p.name} entered the realm.`)});socket.on('playerMoved',p=>{if(p.id!==self?.id)players.set(p.id,p)});socket.on('playerLeft',id=>{let p=players.get(id);if(p)say(`${p.name} left the realm.`);players.delete(id);closePeer(id);updateList()});socket.on('chat',m=>say(`${m.name}: ${m.text}`));
-function updateList(){let list=document.getElementById('playerList');list.textContent='';let arr=[...players.values()];if(self&&!players.has(self.id))arr.push(self);arr.forEach(p=>{let d=document.createElement('div');d.textContent=(p.id===self?.id?'★ ':'• ')+p.name+' — '+p.hero;list.appendChild(d)});if(!arr.length)list.textContent='You are the first adventurer here.'}
-function move(){if(!self)return;let dx=0,dy=0;if(keys.w||keys.ArrowUp)dy--;if(keys.s||keys.ArrowDown)dy++;if(keys.a||keys.ArrowLeft)dx--;if(keys.d||keys.ArrowRight)dx++;if(dx||dy){let n=Math.hypot(dx,dy);self.x+=dx/n*3.2;self.y+=dy/n*3.2;self.x=Math.max(20,Math.min(world.w-20,self.x));self.y=Math.max(20,Math.min(world.h-20,self.y));self.facing=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');let now=Date.now();if(now-lastMove>45){socket.emit('move',{x:self.x,y:self.y,facing:self.facing});lastMove=now}}}
-setInterval(move,16);addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key==='Enter'&&document.activeElement!==document.getElementById('chatInput'))document.getElementById('chatInput').focus()});addEventListener('keyup',e=>keys[e.key]=false);addEventListener('blur',()=>keys={});document.querySelectorAll('.mobile button').forEach(b=>{let d=b.dataset.dir,down=e=>{e.preventDefault();keys[{up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'}[d]]=true},up=e=>{e.preventDefault();keys[{up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'}[d]]=false};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up)});
-function sendChat(){let i=document.getElementById('chatInput'),v=i.value.trim();if(v){socket.emit('chat',v);i.value=''}}document.getElementById('sendBtn').onclick=sendChat;document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
-// Proximity voice: WebRTC audio peers are only opened for players within 180 world units.
-async function startVoice(){if(!navigator.mediaDevices?.getUserMedia){say('Voice chat needs HTTPS (or localhost) and microphone permission.');return}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});window.voiceStream=stream;voice=true;document.getElementById('voiceBtn').textContent='🎙 Voice: On';say('Voice chat enabled. Nearby adventurers can hear you.');syncVoice()}catch(e){say('Microphone permission was not granted.')}}
-function closePeer(id){let pc=peers.get(id);if(pc){pc.close();peers.delete(id)}}async function makePeer(id,initiator){if(peers.has(id)||!window.voiceStream)return;let pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});peers.set(id,pc);window.voiceStream.getTracks().forEach(t=>pc.addTrack(t,window.voiceStream));pc.ontrack=e=>{let a=document.getElementById('audio-'+id);if(!a){a=document.createElement('audio');a.id='audio-'+id;a.autoplay=true;document.body.appendChild(a)}a.srcObject=e.streams[0]};pc.onicecandidate=e=>{if(e.candidate)socket.emit('voice-signal',{to:id,signal:{candidate:e.candidate}})};if(initiator){let offer=await pc.createOffer();await pc.setLocalDescription(offer);socket.emit('voice-signal',{to:id,signal:{description:pc.localDescription}})}}
-socket.on('voice-signal',async({from,signal})=>{if(!voice)return;let pc=peers.get(from);if(!pc)await makePeer(from,false);pc=peers.get(from);try{if(signal.description){await pc.setRemoteDescription(signal.description);if(signal.description.type==='offer'){let answer=await pc.createAnswer();await pc.setLocalDescription(answer);socket.emit('voice-signal',{to:from,signal:{description:pc.localDescription}})}}if(signal.candidate)await pc.addIceCandidate(signal.candidate)}catch(e){console.warn(e)}});
-function syncVoice(){if(!voice||!self)return;for(const p of players.values()){if(p.id===self.id)continue;let near=Math.hypot(p.x-self.x,p.y-self.y)<180;if(near&&!peers.has(p.id)&&socket.id<p.id)makePeer(p.id,true);if(!near&&peers.has(p.id))closePeer(p.id)}}setInterval(syncVoice,800);document.getElementById('voiceBtn').onclick=()=>{if(!voice)startVoice();else{voice=false;window.voiceStream?.getTracks().forEach(t=>t.stop());for(const id of [...peers.keys()])closePeer(id);document.getElementById('voiceBtn').textContent='🎙 Voice: Off';say('Voice chat disabled.')}};
+"use strict";
+const $=id=>document.getElementById(id);
+let chosenClass="Knight",heroName="Wanderer",tab="quest",logs=[],modalAction=null,heroPhoto="";
+const fresh=()=>({x:4,y:4,hp:100,maxHp:100,mp:50,maxMp:50,level:1,exp:0,gold:30,potions:3,kills:0,weapon:0,questDone:false,dead:false,
+ monsters:[{id:1,x:2,y:2,hp:30,max:30,name:"Slime",emoji:"🟢",xp:15,gold:8},{id:2,x:6,y:2,hp:40,max:40,name:"Goblin",emoji:"👺",xp:22,gold:12},{id:3,x:2,y:6,hp:30,max:30,name:"Slime",emoji:"🟢",xp:15,gold:8},{id:4,x:6,y:6,hp:55,max:55,name:"Forest Wolf",emoji:"🐺",xp:30,gold:18},{id:5,x:4,y:1,hp:75,max:75,name:"Forest Guardian",emoji:"🐉",xp:60,gold:40}]});
+let g=fresh();
+function say(s){$("notice").textContent=s;logs.unshift("• "+s);logs=logs.slice(0,16);$("log").innerHTML=logs.map(x=>`<div>${x}</div>`).join("")}
+function maxExp(){return g.level*50}
+function levelUp(){while(g.exp>=maxExp()){g.exp-=maxExp();g.level++;g.maxHp+=15;g.maxMp+=10;g.hp=g.maxHp;g.mp=g.maxMp;say("LEVEL UP! You reached level "+g.level+".")}}
+function blocked(x,y){return x<0||y<0||x>8||y>8||((x===3||x===7)&&y===4)}
+function move(dx,dy){if(g.dead)return;const x=g.x+dx,y=g.y+dy;if(blocked(x,y)){say("The path is blocked.");return}if(g.monsters.some(m=>m.x===x&&m.y===y)){say("A monster blocks the way. Tap it, then attack!");return}g.x=x;g.y=y;if(x===4&&y===8)talkToElder();else say("You moved through the forest.");render()}
+function near(m){return Math.abs(m.x-g.x)+Math.abs(m.y-g.y)===1}
+function defeat(m){g.monsters=g.monsters.filter(a=>a.id!==m.id);g.kills++;g.gold+=m.gold;g.exp+=m.xp;say(m.name+" defeated! +"+m.xp+" EXP, +"+m.gold+" gold.");levelUp();if(g.kills>=3&&!g.questDone)say("Quest complete! Find Elder Mira at the south of the map.");}
+function fight(magic){if(g.dead)return;const m=g.monsters.find(near);if(!m){say("Move next to a monster first.");return}if(magic&&g.mp<10){say("Not enough mana.");return}if(magic)g.mp-=10;let damage=(magic?34:20)+g.level*4+g.weapon*5;if(chosenClass==="Knight"&&!magic)damage+=5;if(chosenClass==="Mage"&&magic)damage+=12;if(chosenClass==="Ranger")damage+=4;m.hp-=damage;say((magic?"Magic skill":"Attack")+" hits "+m.name+" for "+damage+" damage.");if(m.hp<=0)defeat(m);else{const hit=Math.max(4,Math.floor(m.max/10));g.hp=Math.max(0,g.hp-hit);say(m.name+" hits you for "+hit+" damage.");if(g.hp===0){g.dead=true;showModal("You have fallen","Your adventure ended. Start a new adventure to play again.",()=>newGame())}}render()}
+function usePotion(){if(g.dead)return;if(g.potions<=0){say("You have no potions.");return}if(g.hp===g.maxHp){say("Your HP is already full.");return}g.potions--;g.hp=Math.min(g.maxHp,g.hp+40);say("Potion restored up to 40 HP.");render()}
+function rest(){if(g.dead)return;g.hp=Math.min(g.maxHp,g.hp+15);g.mp=Math.min(g.maxMp,g.mp+15);say("You rested and recovered HP and Mana.");render()}
+function talkToElder(){if(g.kills>=3&&!g.questDone){g.questDone=true;g.gold+=60;g.exp+=50;levelUp();say("Elder Mira rewards you with 60 gold and 50 EXP!");}else if(g.questDone)say("Elder Mira: Thank you for protecting our forest.");else say("Elder Mira: Defeat 3 monsters, then return to me for a reward.");render()}
+function terrain(x,y){if(x===0||y===0||x===8||y===8)return "🌳";if((x===3||x===7)&&y===4)return "🪨";if((x+y)%7===0)return "🌼";return "🌿"}
+function renderMap(){const map=$("map");map.innerHTML="";for(let y=0;y<9;y++)for(let x=0;x<9;x++){const b=document.createElement("button"),m=g.monsters.find(v=>v.x===x&&v.y===y);b.className="tile";if(g.x===x&&g.y===y){if(heroPhoto){const img=document.createElement("img");img.src=heroPhoto;img.alt="Your hero";img.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:4px";b.appendChild(img)}else{b.textContent=chosenClass==="Knight"?"🛡️":chosenClass==="Mage"?"🧙":"🏹"}b.classList.add("player");b.title=heroName}else if(m){b.textContent=m.emoji;b.classList.add("monster");b.title=m.name+" "+m.hp+"/"+m.max+" HP";b.onclick=()=>{if(near(m))fight(false);else say(m.name+" is too far away. Move next to it.")}}else if(x===4&&y===8){b.textContent="🧝";b.classList.add("npc");b.title="Elder Mira";b.onclick=talkToElder}else{b.textContent=terrain(x,y);if(b.textContent==="🌳")b.classList.add("tree");if(b.textContent==="🪨")b.classList.add("rock");b.onclick=()=>{if(Math.abs(x-g.x)+Math.abs(y-g.y)===1)move(x-g.x,y-g.y)}}map.appendChild(b)}}
+function renderStats(){$("heroLabel").textContent=heroName;$("classLabel").textContent=chosenClass;$("heroEmoji").classList.toggle("hidden",!!heroPhoto);$("heroAvatar").classList.toggle("hidden",!heroPhoto);if(heroPhoto)$("heroAvatar").src=heroPhoto;$("hpText").textContent=g.hp+"/"+g.maxHp;$("mpText").textContent=g.mp+"/"+g.maxMp;$("levelText").textContent=g.level;$("expText").textContent=g.exp+"/"+maxExp();$("goldText").textContent=g.gold;$("potionText").textContent=g.potions;$("hpBar").style.width=(100*g.hp/g.maxHp)+"%";$("mpBar").style.width=(100*g.mp/g.maxMp)+"%";$("xpBar").style.width=(100*g.exp/maxExp())+"%";$("attackBtn").disabled=g.dead;$("skillBtn").disabled=g.dead||g.mp<10;$("potionBtn").disabled=g.dead||g.potions===0||g.hp===g.maxHp;$("restBtn").disabled=g.dead}
+function renderTab(){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));const c=$("tabContent");if(tab==="quest")c.innerHTML=`<b>📜 Quest: Slime Hunter</b><p>Defeat any 3 monsters in Greenwood Frontier.</p><div class="itemrow"><span>Progress</span><b>${Math.min(3,g.kills)}/3</b></div><div class="itemrow"><span>Reward</span><b>60 Gold + 50 EXP</b></div><p>${g.questDone?"🏆 Quest completed!":"Return to Elder Mira 🧝 at the bottom of the map."}</p>`;if(tab==="bag")c.innerHTML=`<div class="itemrow"><span>🧪 Health Potions</span><b>${g.potions}</b></div><div class="itemrow"><span>🗡️ Weapon upgrade</span><b>Tier ${g.weapon}</b></div><div class="itemrow"><span>🪙 Gold</span><b>${g.gold}</b></div><p class="muted">Use the potion button to restore health.</p>`;if(tab==="shop")c.innerHTML=`<b>🏪 Traveling Merchant</b><div class="itemrow"><span>🧪 Health Potion (+40 HP)</span><button data-buy="potion">10 Gold</button></div><div class="itemrow"><span>🗡️ Sword upgrade (+5 damage)</span><button data-buy="sword">35 Gold</button></div><p class="muted">Gold: ${g.gold}. Purchases are applied immediately.</p>`;if(tab==="help")c.innerHTML=`<b>How to play</b><p>• Move with the D-pad, WASD or arrow keys.</p><p>• Tap a monster next to you to attack it.</p><p>• Use Class Skill for stronger magic/skill damage (10 Mana).</p><p>• Rest to recover HP and Mana; buy potions in the Shop.</p><p>• Defeat 3 monsters and visit Elder Mira.</p><p>• Save Game stores progress in this browser.</p>`}
+function render(){renderStats();renderMap();renderTab()}
+function showModal(title,msg,action){modalAction=action||null;$("modalTitle").textContent=title;$("modalMessage").textContent=msg;$("modalBg").style.display="flex"}
+function newGame(){g=fresh();logs=[];$("modalBg").style.display="none";say("A new adventure begins!");render()}
+document.querySelectorAll(".classBtn").forEach(b=>b.addEventListener("click",()=>{chosenClass=b.dataset.class;document.querySelectorAll(".classBtn").forEach(x=>x.classList.toggle("selected",x===b))}));
+$("characterPhoto").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){say("Please choose an image file.");return}if(file.size>5*1024*1024){say("Choose a picture smaller than 5 MB.");e.target.value="";return}const reader=new FileReader();reader.onload=()=>{heroPhoto=String(reader.result||"");$("photoPreview").src=heroPhoto;$("photoPreviewWrap").classList.remove("hidden")};reader.onerror=()=>say("Could not load that picture. Try another image.");reader.readAsDataURL(file)});
+$("enterBtn").addEventListener("click",()=>{heroName=$("heroName").value.trim().slice(0,16)||"Wanderer";$("startScreen").classList.add("hidden");$("gameScreen").classList.remove("hidden");g=fresh();say(heroName+" the "+chosenClass+" enters Greenwood Frontier!");render()});
+document.querySelectorAll("[data-move]").forEach(b=>b.addEventListener("click",()=>move(...b.dataset.move.split(",").map(Number))));
+$("attackBtn").onclick=()=>fight(false);$("skillBtn").onclick=()=>fight(true);$("potionBtn").onclick=usePotion;$("restBtn").onclick=rest;
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderTab()});
+$("tabContent").addEventListener("click",e=>{const type=e.target.dataset.buy;if(!type)return;if(type==="potion"&&g.gold>=10){g.gold-=10;g.potions++;say("Bought a health potion.")}else if(type==="sword"&&g.gold>=35){g.gold-=35;g.weapon++;say("Weapon upgraded!")}else say("Not enough gold.");render()});
+$("saveBtn").onclick=()=>{try{localStorage.setItem("fantasyRealmSave",JSON.stringify({g,chosenClass,heroName,heroPhoto}));say("Game saved on this device.")}catch(e){say("Save is unavailable in this browser.")}};
+$("loadBtn").onclick=()=>{try{const s=JSON.parse(localStorage.getItem("fantasyRealmSave"));if(!s)throw Error();g=s.g;chosenClass=s.chosenClass;heroName=s.heroName;heroPhoto=s.heroPhoto||"";g.dead=g.hp<=0;say("Saved adventure loaded.");render()}catch(e){say("No saved game found on this device.")}};
+$("newBtn").onclick=()=>showModal("Start a new adventure?","Your current progress will be replaced. Save first if you want to keep it.",newGame);
+$("modalConfirm").onclick=()=>{if(modalAction)modalAction();else $("modalBg").style.display="none";modalAction=null};$("modalCancel").onclick=()=>{$("modalBg").style.display="none";modalAction=null};
+window.addEventListener("keydown",e=>{if($("gameScreen").classList.contains("hidden"))return;const d={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};if(d[e.key]){e.preventDefault();move(...d[e.key])}});
 })();
 </script>
-</body></html>
+</body>
+</html>
